@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mike's Plumbing – Fast, Reliable Plumbing in Austin, TX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 900: '#0d2137', 800: '#1e3a5f', 700: '#2a4f7f', 600: '#2d6096' },
+            orange: { 500: '#f97316', 600: '#ea6c0a', 400: '#fb923c' },
+            slate: { 850: '#1a2535' }
+          },
+          fontFamily: {
+            sans: ['Barlow', 'sans-serif'],
+            condensed: ['Barlow Condensed', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body { font-family: 'Barlow', sans-serif; }
+
+    /* Hero background */
+    .hero-bg {
+      background:
+        linear-gradient(160deg, rgba(13,33,55,0.92) 0%, rgba(13,33,55,0.75) 50%, rgba(30,58,95,0.88) 100%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,0.015) 2px,
+          rgba(255,255,255,0.015) 4px
+        ),
+        linear-gradient(135deg, #0d2137 0%, #1e3a5f 40%, #0a1a2e 70%, #162840 100%);
+    }
+
+    /* Pipe texture accent */
+    .pipe-accent {
+      background: linear-gradient(90deg, #f97316 0%, #fb923c 50%, #f97316 100%);
+      height: 4px;
+      width: 60px;
+    }
+
+    /* Trust bar */
+    .trust-bar {
+      background: linear-gradient(90deg, #1e3a5f 0%, #2a4f7f 50%, #1e3a5f 100%);
+    }
+
+    /* Service card hover */
+    .service-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border: 1px solid #e5e7eb;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(30,58,95,0.13);
+      border-color: #f97316;
+    }
+
+    /* Stats counter style */
+    .stat-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      line-height: 1;
+      color: #f97316;
+    }
+
+    /* Gallery items */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover .gallery-img { transform: scale(1.04); }
+    .gallery-img { transition: transform 0.4s ease; }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13,33,55,0.55);
+      display: flex; align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Form focus */
+    .form-input:focus {
+      outline: none;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
+    }
+
+    /* Floating buttons */
+    .float-call {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .float-call { display: flex; }
+    }
+
+    .float-whatsapp {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      z-index: 50;
+    }
+    @media (max-width: 768px) {
+      .float-whatsapp { bottom: 88px; }
+    }
+
+    /* Urgency pulse */
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(249,115,22,0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(249,115,22,0); }
+      100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
+    }
+    .pulse { animation: pulse-ring 2s infinite; }
+
+    /* Step connector line */
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      margin: 0 8px;
+      margin-top: -28px;
+    }
+
+    /* Header scroll shadow */
+    .header-scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.12); }
+
+    /* CTA section bg */
+    .cta-bg {
+      background: linear-gradient(135deg, #0d2137 0%, #1e3a5f 100%);
+    }
+
+    /* Testimonial stars */
+    .star { color: #f59e0b; }
+
+    /* Noise overlay for depth */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.06;
+    }
+
+    .btn-orange {
+      background: #f97316;
+      color: white;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      transition: background 0.18s ease, transform 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-orange:hover { background: #ea6c0a; transform: translateY(-1px); }
+    .btn-orange:active { transform: translateY(0); }
+
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-outline:hover { background: white; color: #1e3a5f; transform: translateY(-1px); }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+<!-- ═══════════════════════════════════════════
+     STICKY HEADER
+═══════════════════════════════════════════ -->
+<header id="site-header" class="sticky top-0 z-40 bg-white border-b border-gray-100 transition-shadow duration-300">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <!-- Business Name -->
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-navy-800 rounded flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 2a7 7 0 017 7c0 2.8-1.6 5.2-4 6.4V17h-6v-1.6A7 7 0 019.5 2z"/>
+          <rect x="6.5" y="17" width="6" height="2" rx="1"/>
+          <rect x="7.5" y="19" width="4" height="2" rx="1"/>
+        </svg>
+      </div>
+      <span class="font-condensed font-800 text-xl text-navy-800 tracking-tight leading-none">
+        MIKE'S <span class="text-orange-500">PLUMBING</span>
+      </span>
+    </div>
+
+    <!-- Phone (desktop) -->
+    <a href="tel:5125550192" class="hidden md:flex items-center gap-2 text-navy-800 font-700 text-base hover:text-orange-500 transition-colors">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+      </svg>
+      (512) 555-0192
+    </a>
+
+    <!-- CTA -->
+    <a href="tel:5125550192" class="btn-orange pulse text-sm py-2.5 px-5">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+      </svg>
+      Call Now
+    </a>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════ -->
+<section class="hero-bg noise relative min-h-[92vh] flex items-center py-16 overflow-hidden">
+  <!-- Background pipe graphic -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <rect x="0" y="280" width="800" height="20" fill="white" rx="10"/>
+      <rect x="0" y="340" width="500" height="20" fill="white" rx="10"/>
+      <rect x="480" y="200" width="20" height="160" fill="white" rx="10"/>
+      <rect x="600" y="100" width="20" height="500" fill="white" rx="10"/>
+      <rect x="600" y="100" width="200" height="20" fill="white" rx="10"/>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
+    <div class="max-w-2xl">
+
+      <!-- Urgency badge -->
+      <div class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-700 px-4 py-1.5 rounded-full mb-6 tracking-wide">
+        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+        AVAILABLE TODAY — LIMITED SLOTS
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-condensed font-900 text-white leading-none mb-4" style="font-size: clamp(2.6rem, 6vw, 4.2rem); letter-spacing: -0.01em;">
+        Fast, Reliable<br/>
+        <span class="text-orange-400">Plumbing</span> in<br/>
+        Austin, TX
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-blue-100 text-lg font-500 mb-3 leading-relaxed">
+        Licensed &amp; Insured &nbsp;•&nbsp; Same-Day Service &nbsp;•&nbsp; No Hidden Fees
+      </p>
+      <p class="text-blue-200 text-base font-400 mb-8 max-w-lg">
+        We show up on time, fix it right the first time, and charge a fair price. That's our promise — backed by 15 years of serving Austin homeowners.
+      </p>
+
+      <!-- Phone (large) -->
+      <a href="tel:5125550192" class="inline-flex items-center gap-3 text-white font-condensed font-800 mb-8 hover:text-orange-400 transition-colors group" style="font-size: clamp(1.6rem, 4vw, 2.4rem);">
+        <svg class="w-8 h-8 text-orange-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+        (512) 555-0192
+      </a>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap gap-4">
+        <a href="tel:5125550192" class="btn-orange text-base py-4 px-7 pulse">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          Call Now: (512) 555-0192
+        </a>
+        <a href="#contact" class="btn-outline text-base py-4 px-7">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Get a Free Quote
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TRUST BAR
+═══════════════════════════════════════════ -->
+<section class="trust-bar py-5">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-blue-600">
+
+      <div class="flex items-center gap-3 justify-center md:justify-center px-4 py-2">
+        <svg class="w-8 h-8 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        <div>
+          <div class="text-white font-700 text-sm leading-tight">Licensed &amp; Insured</div>
+          <div class="text-blue-300 text-xs">Fully certified</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 justify-center md:justify-center px-4 py-2">
+        <svg class="w-8 h-8 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/>
+        </svg>
+        <div>
+          <div class="text-white font-700 text-sm leading-tight">Same-Day Service</div>
+          <div class="text-blue-300 text-xs">We show up fast</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 justify-center md:justify-center px-4 py-2">
+        <svg class="w-8 h-8 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+        <div>
+          <div class="text-white font-700 text-sm leading-tight">5-Star Rated</div>
+          <div class="text-blue-300 text-xs">On Google Reviews</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 justify-center md:justify-center px-4 py-2">
+        <svg class="w-8 h-8 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+        </svg>
+        <div>
+          <div class="text-white font-700 text-sm leading-tight">15+ Years</div>
+          <div class="text-blue-300 text-xs">Serving Austin, TX</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICES SECTION
+═══════════════════════════════════════════ -->
+<section id="services" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <div class="pipe-accent mx-auto mb-4"></div>
+      <h2 class="font-condensed font-800 text-navy-800 mb-3" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">Our Services</h2>
+      <p class="text-gray-500 text-base max-w-xl mx-auto">We handle everything plumbing — fast, clean, and done right. No job too big or small.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Drain Cleaning -->
+      <div class="service-card bg-white rounded-xl p-6 cursor-pointer">
+        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-1.5">Drain Cleaning</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Slow or blocked drains cleared fast using professional-grade equipment.</p>
+      </div>
+
+      <!-- Leak Repair -->
+      <div class="service-card bg-white rounded-xl p-6 cursor-pointer">
+        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c-4.418 0-8-3.134-8-7 0-2.5 1.5-4.5 3-6l5-7 5 7c1.5 1.5 3 3.5 3 6 0 3.866-3.582 7-8 7z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-1.5">Leak Repair</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Fix leaking pipes, faucets, and fixtures before they cause water damage.</p>
+      </div>
+
+      <!-- Water Heater -->
+      <div class="service-card bg-white rounded-xl p-6 cursor-pointer">
+        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="6" y="3" width="12" height="16" rx="2"/><path stroke-linecap="round" d="M9 21h6M12 7v4M10 9h4"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-1.5">Water Heater Install</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Installation and replacement of tank and tankless water heaters.</p>
+      </div>
+
+      <!-- Pipe Replacement -->
+      <div class="service-card bg-white rounded-xl p-6 cursor-pointer">
+        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16M9 4v16M15 4v16"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-1.5">Pipe Replacement</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Repiping old or corroded pipes to restore full water flow and pressure.</p>
+      </div>
+
+      <!-- Emergency Plumbing -->
+      <div class="service-card bg-white rounded-xl p-6 cursor-pointer border-orange-200 shadow-sm">
+        <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <h3 class="font-700 text-navy-800 text-lg">Emergency Plumbing</h3>
+          <span class="text-xs bg-orange-100 text-orange-600 font-700 px-2 py-0.5 rounded-full">24/7</span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed">Burst pipes, flooding, gas issues — we respond within 60 minutes.</p>
+      </div>
+
+      <!-- Bathroom Remodel -->
+      <div class="service-card bg-white rounded-xl p-6 cursor-pointer">
+        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h18M5 13V7a2 2 0 012-2h10a2 2 0 012 2v6M5 20h14a1 1 0 001-1v-3H4v3a1 1 0 001 1z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-1.5">Bathroom Remodel</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Full bathroom plumbing for remodels — showers, tubs, toilets, and more.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT SECTION
+═══════════════════════════════════════════ -->
+<section id="about" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: Text -->
+      <div>
+        <div class="pipe-accent mb-4"></div>
+        <h2 class="font-condensed font-800 text-navy-800 mb-4" style="font-size: clamp(1.8rem, 4vw, 2.6rem);">
+          Austin's Most Trusted<br/>Family-Owned Plumber
+        </h2>
+        <p class="text-gray-600 text-base leading-relaxed mb-4">
+          I'm Mike Reyes — and for 15 years, I've been fixing Austin's plumbing problems with my own two hands. No subcontractors, no upselling, no runaround. Just honest work at fair prices.
+        </p>
+        <p class="text-gray-600 text-base leading-relaxed mb-6">
+          When you call Mike's Plumbing, you get me or one of my trained technicians — people who treat your home with respect and back every job with a 100% satisfaction guarantee.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <span class="inline-flex items-center gap-1.5 text-sm text-navy-800 font-600 bg-blue-50 px-3 py-1.5 rounded-full">
+            <svg class="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            100% Satisfaction Guarantee
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-sm text-navy-800 font-600 bg-blue-50 px-3 py-1.5 rounded-full">
+            <svg class="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Upfront Pricing
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-sm text-navy-800 font-600 bg-blue-50 px-3 py-1.5 rounded-full">
+            <svg class="w-4 h-4 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            No Hidden Fees
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Stats -->
+      <div class="grid grid-cols-2 gap-6">
+        <div class="bg-navy-800 text-white rounded-xl p-6 text-center">
+          <div class="stat-number text-5xl mb-1">500+</div>
+          <div class="text-blue-200 text-sm font-500">Jobs Completed</div>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 text-center border border-gray-100">
+          <div class="stat-number text-5xl mb-1">15</div>
+          <div class="text-gray-500 text-sm font-500">Years in Austin</div>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 text-center border border-gray-100">
+          <div class="stat-number text-5xl mb-1">5.0</div>
+          <div class="flex justify-center gap-0.5 mb-1">
+            <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <div class="text-gray-500 text-sm font-500">Google Rating</div>
+        </div>
+        <div class="bg-orange-500 rounded-xl p-6 text-center">
+          <div class="stat-number text-white text-5xl mb-1">60</div>
+          <div class="text-orange-100 text-sm font-500">Min Response Time</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════ -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <div class="pipe-accent mx-auto mb-4"></div>
+      <h2 class="font-condensed font-800 text-navy-800 mb-3" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">How It Works</h2>
+      <p class="text-gray-500 text-base">Getting your plumbing fixed is simple. Here's the process:</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-0">
+
+      <!-- Step 1 -->
+      <div class="flex-1 text-center px-4">
+        <div class="w-16 h-16 bg-navy-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-condensed font-900 text-2xl shadow-lg">1</div>
+        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-5 h-5 text-navy-800" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-2">Call or Text Us</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Reach us anytime. Describe your issue and we'll schedule a visit — often the same day.</p>
+      </div>
+
+      <!-- Connector -->
+      <div class="hidden md:block step-line"></div>
+
+      <!-- Step 2 -->
+      <div class="flex-1 text-center px-4">
+        <div class="w-16 h-16 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-condensed font-900 text-2xl shadow-lg">2</div>
+        <div class="w-10 h-10 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-2">Get a Free Quote</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We assess the job and give you a clear, upfront price. No surprises, no pressure.</p>
+      </div>
+
+      <!-- Connector -->
+      <div class="hidden md:block step-line"></div>
+
+      <!-- Step 3 -->
+      <div class="flex-1 text-center px-4">
+        <div class="w-16 h-16 bg-navy-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-condensed font-900 text-2xl shadow-lg">3</div>
+        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-5 h-5 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-navy-800 text-lg mb-2">Job Done Right</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We fix it, clean up, and back the work with our satisfaction guarantee.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section id="reviews" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <div class="pipe-accent mx-auto mb-4"></div>
+      <h2 class="font-condensed font-800 text-navy-800 mb-3" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">What Our Customers Say</h2>
+      <p class="text-gray-500 text-base">Don't take our word for it. Here's what Austin homeowners say about us.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 relative">
+        <div class="flex gap-1 mb-3">
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Woke up to a burst pipe under my kitchen sink at 7am. Mike's team was there by 8:30, fixed everything, and the price was exactly what they quoted. No drama, no mess. These guys are the real deal."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-navy-800 rounded-full flex items-center justify-center text-white font-700 text-sm">JR</div>
+          <div>
+            <div class="font-700 text-navy-800 text-sm">James R.</div>
+            <div class="text-gray-400 text-xs">South Austin, TX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-navy-800 rounded-xl p-6 relative">
+        <div class="flex gap-1 mb-3">
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-blue-100 text-sm leading-relaxed mb-4">"Had Mike's Plumbing replace my old water heater. They came out the same morning, gave me a fair price, and had the new unit installed by noon. Clean, efficient, professional. Will definitely call them again."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-orange-500 rounded-full flex items-center justify-center text-white font-700 text-sm">SM</div>
+          <div>
+            <div class="font-700 text-white text-sm">Sarah M.</div>
+            <div class="text-blue-300 text-xs">North Austin, TX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 relative">
+        <div class="flex gap-1 mb-3">
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-4">"Used three different plumbers over the years. Mike's is the only one I'll ever call again. Honest pricing, showed up when they said they would, and actually explained what was causing my slow drain issue. 10/10."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-navy-800 rounded-full flex items-center justify-center text-white font-700 text-sm">DK</div>
+          <div>
+            <div class="font-700 text-navy-800 text-sm">David K.</div>
+            <div class="text-gray-400 text-xs">Cedar Park, TX</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Google badge -->
+    <div class="flex justify-center mt-8">
+      <div class="inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-5 py-2.5">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+          <path d="M21.56 10.74H12v3.7h5.48c-.24 1.27-.96 2.35-2.04 3.07v2.55h3.3c1.93-1.78 3.04-4.4 3.04-7.49 0-.61-.05-1.21-.12-1.83z" fill="#4285F4"/>
+          <path d="M12 22c2.77 0 5.1-.92 6.8-2.49l-3.3-2.55c-.92.62-2.1.98-3.5.98-2.69 0-4.97-1.82-5.78-4.26H2.83v2.63C4.52 19.65 8.04 22 12 22z" fill="#34A853"/>
+          <path d="M6.22 13.68c-.21-.62-.33-1.28-.33-1.96 0-.68.12-1.34.33-1.96V7.13H2.83A9.96 9.96 0 002 11.72c0 1.61.38 3.13 1.05 4.48l3.17-2.52z" fill="#FBBC05"/>
+          <path d="M12 5.46c1.52 0 2.88.52 3.95 1.55l2.96-2.96C17.1 2.41 14.77 1.36 12 1.36 8.04 1.36 4.52 3.7 2.83 7.13l3.39 2.63C7.03 7.28 9.31 5.46 12 5.46z" fill="#EA4335"/>
+        </svg>
+        <span class="text-sm font-600 text-gray-700">4.9 stars · 127 Google Reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════════ -->
+<section id="gallery" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12">
+      <div class="pipe-accent mx-auto mb-4"></div>
+      <h2 class="font-condensed font-800 text-navy-800 mb-3" style="font-size: clamp(1.8rem, 4vw, 2.8rem);">Our Work</h2>
+      <p class="text-gray-500 text-base">Real jobs. Real results. See what we've done for Austin homeowners.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="gallery-item aspect-[4/3]">
+        <div class="gallery-img w-full h-full rounded-lg" style="background: linear-gradient(135deg, #1e3a5f 0%, #2a4f7f 40%, #1a2c4a 100%);"></div>
+        <div class="gallery-overlay rounded-lg">
+          <span class="text-white font-700 text-sm bg-orange-500 px-3 py-1 rounded-full">Drain Repair</span>
+        </div>
+      </div>
+      <div class="gallery-item aspect-[4/3]">
+        <div class="gallery-img w-full h-full rounded-lg" style="background: linear-gradient(135deg, #2d3748 0%, #4a5568 40%, #2d3748 100%);"></div>
+        <div class="gallery-overlay rounded-lg">
+          <span class="text-white font-700 text-sm bg-orange-500 px-3 py-1 rounded-full">Water Heater Install</span>
+        </div>
+      </div>
+      <div class="gallery-item aspect-[4/3]">
+        <div class="gallery-img w-full h-full rounded-lg" style="background: linear-gradient(135deg, #1e3a5f 0%, #1a4060 40%, #0d2137 100%);"></div>
+        <div class="gallery-overlay rounded-lg">
+          <span class="text-white font-700 text-sm bg-orange-500 px-3 py-1 rounded-full">Pipe Replacement</span>
+        </div>
+      </div>
+      <div class="gallery-item aspect-[4/3]">
+        <div class="gallery-img w-full h-full rounded-lg" style="background: linear-gradient(135deg, #374151 0%, #4b5563 40%, #374151 100%);"></div>
+        <div class="gallery-overlay rounded-lg">
+          <span class="text-white font-700 text-sm bg-orange-500 px-3 py-1 rounded-full">Bathroom Remodel</span>
+        </div>
+      </div>
+      <div class="gallery-item aspect-[4/3]">
+        <div class="gallery-img w-full h-full rounded-lg" style="background: linear-gradient(135deg, #1e3a5f 0%, #2d6096 40%, #1e3a5f 100%);"></div>
+        <div class="gallery-overlay rounded-lg">
+          <span class="text-white font-700 text-sm bg-orange-500 px-3 py-1 rounded-full">Leak Detection</span>
+        </div>
+      </div>
+      <div class="gallery-item aspect-[4/3]">
+        <div class="gallery-img w-full h-full rounded-lg" style="background: linear-gradient(135deg, #0d2137 0%, #1e3a5f 40%, #2a4f7f 100%);"></div>
+        <div class="gallery-overlay rounded-lg">
+          <span class="text-white font-700 text-sm bg-orange-500 px-3 py-1 rounded-full">Emergency Repair</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT / QUOTE FORM
+═══════════════════════════════════════════ -->
+<section id="contact" class="py-20 cta-bg relative overflow-hidden">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 opacity-5 pointer-events-none" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+      <circle cx="500" cy="50" r="200" fill="white"/>
+      <circle cx="50" cy="350" r="150" fill="white"/>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: Text -->
+      <div>
+        <div class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-700 px-4 py-1.5 rounded-full mb-5">
+          <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+          AVAILABLE TODAY
+        </div>
+        <h2 class="font-condensed font-900 text-white mb-4" style="font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05;">
+          Need Help<br/>Today?
+        </h2>
+        <p class="text-blue-200 text-base leading-relaxed mb-6">
+          Don't let a plumbing problem get worse. Call now or fill out the form and we'll get back to you within 15 minutes.
+        </p>
+
+        <!-- Phone -->
+        <a href="tel:5125550192" class="flex items-center gap-3 text-white font-condensed font-800 hover:text-orange-400 transition-colors mb-4" style="font-size: 2rem;">
+          <svg class="w-8 h-8 text-orange-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          (512) 555-0192
+        </a>
+        <p class="text-blue-300 text-sm">Mon–Sun, 7am–9pm &nbsp;|&nbsp; Emergency: 24/7</p>
+
+        <div class="mt-6 flex flex-wrap gap-4">
+          <div class="flex items-center gap-2 text-blue-200 text-sm font-500">
+            <svg class="w-4 h-4 text-orange-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Free quotes
+          </div>
+          <div class="flex items-center gap-2 text-blue-200 text-sm font-500">
+            <svg class="w-4 h-4 text-orange-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            No commitment
+          </div>
+          <div class="flex items-center gap-2 text-blue-200 text-sm font-500">
+            <svg class="w-4 h-4 text-orange-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Same-day available
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="bg-white rounded-2xl p-8 shadow-2xl">
+        <h3 class="font-700 text-navy-800 text-xl mb-1">Get a Free Quote</h3>
+        <p class="text-gray-400 text-sm mb-6">We'll respond within 15 minutes during business hours.</p>
+
+        <form onsubmit="handleSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-600 text-gray-700 mb-1.5">Your Name *</label>
+            <input type="text" required placeholder="John Smith"
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-300 transition-all"
+              style="outline:none;" onfocus="this.style.borderColor='#f97316'; this.style.boxShadow='0 0 0 3px rgba(249,115,22,0.15)'" onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'"/>
+          </div>
+          <div>
+            <label class="block text-sm font-600 text-gray-700 mb-1.5">Phone Number *</label>
+            <input type="tel" required placeholder="(512) 000-0000"
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-300 transition-all"
+              style="outline:none;" onfocus="this.style.borderColor='#f97316'; this.style.boxShadow='0 0 0 3px rgba(249,115,22,0.15)'" onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'"/>
+          </div>
+          <div>
+            <label class="block text-sm font-600 text-gray-700 mb-1.5">Service Needed *</label>
+            <select required
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 transition-all bg-white"
+              style="outline:none;" onfocus="this.style.borderColor='#f97316'; this.style.boxShadow='0 0 0 3px rgba(249,115,22,0.15)'" onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'">
+              <option value="" disabled selected>Select a service...</option>
+              <option>Drain Cleaning</option>
+              <option>Leak Repair</option>
+              <option>Water Heater Install</option>
+              <option>Pipe Replacement</option>
+              <option>Emergency Plumbing</option>
+              <option>Bathroom Remodel</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-600 text-gray-700 mb-1.5">Message</label>
+            <textarea rows="3" placeholder="Briefly describe your issue..."
+              class="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-300 transition-all resize-none"
+              style="outline:none;" onfocus="this.style.borderColor='#f97316'; this.style.boxShadow='0 0 0 3px rgba(249,115,22,0.15)'" onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none'"></textarea>
+          </div>
+          <button type="submit" class="btn-orange w-full justify-center text-base py-4">
+            Send My Request — Get a Free Quote
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </button>
+          <p class="text-center text-gray-400 text-xs">No spam. No pressure. 100% free quote.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-gray-900 text-gray-400 pt-14 pb-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 bg-navy-800 rounded flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 2a7 7 0 017 7c0 2.8-1.6 5.2-4 6.4V17h-6v-1.6A7 7 0 019.5 2z"/>
+              <rect x="6.5" y="17" width="6" height="2" rx="1"/>
+              <rect x="7.5" y="19" width="4" height="2" rx="1"/>
+            </svg>
+          </div>
+          <span class="font-condensed font-800 text-white text-lg">MIKE'S <span class="text-orange-400">PLUMBING</span></span>
+        </div>
+        <p class="text-sm leading-relaxed mb-4">Fast, honest, and reliable plumbing services for Austin homeowners. Family-owned since 2009.</p>
+        <div class="space-y-1.5 text-sm">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            <a href="tel:5125550192" class="hover:text-orange-400 transition-colors">(512) 555-0192</a>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:info@mikesplumbing.com" class="hover:text-orange-400 transition-colors">info@mikesplumbing.com</a>
+          </div>
+          <div class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+            <span>1204 Lamar Blvd, Austin, TX 78703</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-700 text-sm uppercase tracking-widest mb-4">Services</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#services" class="hover:text-orange-400 transition-colors">Drain Cleaning</a></li>
+          <li><a href="#services" class="hover:text-orange-400 transition-colors">Leak Repair</a></li>
+          <li><a href="#services" class="hover:text-orange-400 transition-colors">Water Heater Install</a></li>
+          <li><a href="#services" class="hover:text-orange-400 transition-colors">Pipe Replacement</a></li>
+          <li><a href="#services" class="hover:text-orange-400 transition-colors">Emergency Plumbing</a></li>
+          <li><a href="#services" class="hover:text-orange-400 transition-colors">Bathroom Remodel</a></li>
+        </ul>
+      </div>
+
+      <!-- Service Areas -->
+      <div>
+        <h4 class="text-white font-700 text-sm uppercase tracking-widest mb-4">Service Areas</h4>
+        <ul class="space-y-2 text-sm">
+          <li>Austin, TX</li>
+          <li>Round Rock, TX</li>
+          <li>Cedar Park, TX</li>
+          <li>Pflugerville, TX</li>
+          <li>Georgetown, TX</li>
+          <li>Kyle, TX</li>
+        </ul>
+      </div>
+
+      <!-- Quick Links + Hours -->
+      <div>
+        <h4 class="text-white font-700 text-sm uppercase tracking-widest mb-4">Hours</h4>
+        <ul class="space-y-2 text-sm mb-6">
+          <li class="flex justify-between gap-4"><span>Mon – Fri</span><span class="text-white">7am – 9pm</span></li>
+          <li class="flex justify-between gap-4"><span>Saturday</span><span class="text-white">8am – 7pm</span></li>
+          <li class="flex justify-between gap-4"><span>Sunday</span><span class="text-white">9am – 5pm</span></li>
+          <li class="flex justify-between gap-4"><span>Emergency</span><span class="text-orange-400 font-700">24/7</span></li>
+        </ul>
+        <a href="#contact" class="btn-orange text-sm py-2.5 px-5 w-full justify-center">Get a Free Quote</a>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-600">
+      <span>© 2026 Mike's Plumbing. All rights reserved. | Licensed & Insured | TX Lic #MP-1234567</span>
+      <span>Austin, TX</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     FLOATING BUTTONS
+═══════════════════════════════════════════ -->
+
+<!-- Mobile sticky Call button (bottom center, phones only) -->
+<div class="float-call items-center">
+  <a href="tel:5125550192"
+    class="flex items-center gap-2.5 bg-orange-500 text-white font-700 text-base px-7 py-4 rounded-full shadow-2xl hover:bg-orange-600 transition-colors"
+    style="box-shadow: 0 8px 32px rgba(249,115,22,0.5);">
+    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+    </svg>
+    Call Now — (512) 555-0192
+  </a>
+</div>
+
+<!-- WhatsApp floating button (bottom right, always visible) -->
+<a href="https://wa.me/15125550192" target="_blank" rel="noopener noreferrer"
+  class="float-whatsapp w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-xl transition-all hover:scale-110"
+  aria-label="Chat on WhatsApp"
+  style="box-shadow: 0 8px 24px rgba(34,197,94,0.45);">
+  <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.524 5.845L.057 23.273a.75.75 0 00.916.965l5.647-1.478A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.734 9.734 0 01-4.97-1.363l-.356-.212-3.693.966.985-3.595-.232-.37A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+  </svg>
+</a>
+
+
+<!-- ═══════════════════════════════════════════
+     JS
+═══════════════════════════════════════════ -->
+<script>
+  // Header scroll shadow
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      header.classList.add('header-scrolled');
+    } else {
+      header.classList.remove('header-scrolled');
+    }
+  });
+
+  // Form submit handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✓ Request Sent! We\'ll call you shortly.';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+  }
+</script>
+
+</body>
+</html>
